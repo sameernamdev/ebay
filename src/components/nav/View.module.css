@@ -1,0 +1,40 @@
+.View
+{
+    margin: 0px;
+    padding: 0;
+    position: fixed;
+    height: 100vh;
+    z-index: 9999999999999; 
+    left: 0;
+    top: 0;
+    transition: 1s all;
+    transform:translateX(0%);
+    width: 30vw;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    box-shadow: 0px 0px 15px ;
+}
+.Handview1{
+    transition: 1s all;
+    transform:translateX(-100%);
+   
+}
+
+.box1
+{
+    height: 90%;
+    width: 98%;
+    /* background-color: rgb(238, 175, 175); */
+    overflow-y: scroll;
+  
+}
+.btnBox
+{
+    /* border: 2px solid black; */
+    width: 80%;
+    display: flex;
+    justify-content: space-evenly;
+}
