@@ -13,7 +13,7 @@ export default function NAV() {
         var View=()=>{
 
                 setV(!v)
-                  console.log("Asdf")
+                  
 
 
         }
@@ -44,7 +44,7 @@ export default function NAV() {
             <div className={style.contain}>
            {<ViewCart data={v} view={View} />} 
                 <div className={style.box1}>
-                    <span>HI! <a href="">Sign in</a> or <a href="">Register</a></span>
+                    <span>HI! <a href="">Sign in</a> or <a href="/register">Register</a></span>
                     <span>Daily Deals</span>
                     <span>Help & Contact</span>
                 </div>
@@ -61,10 +61,10 @@ export default function NAV() {
                 <div className={style.logo}>
                     {/* <img src="./../../../public/img/logo.png" alt="" /> */}
                 </div>
-                <div className={style.shop}>
+                {/* <div className={style.shop}>
                     <p>Shop By</p>
                     <span>category</span>
-                </div>
+                </div> */}
                 <div className={style.search}>
                     <input type="search" placeholder="Search for anything" onChange={(e) => { setSearch(e.target.value); filterHandler(); }} />
                      {(search.length>0)?
@@ -91,9 +91,8 @@ export default function NAV() {
                         </ul>
                     </div>
                     <div className="btn">
-                        <button className="btn btn-outline-warning  btn-lg" style={{height:"47px",width:"130px"}} onClick={View} >Veiw Cart</button>
+                        <button className="btn btn-outline-warning  btn-lg" style={{height:"47px",width:"130px"}} onClick={View} >View Cart</button>
                     </div>
-                    <span>Advanced</span>
                 </div>
             </div>
                        

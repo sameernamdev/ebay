@@ -2,13 +2,19 @@ import { Link } from "react-router-dom"
 import style from "./Product.module.css"
 import { useContext } from "react"
 import { Content } from "../../App"
+import { data } from "../data/data"
 export default function Product(props) {
    
-var{fav,setFav}=useContext(Content)
+var{fav,setFav,cart,setCart}=useContext(Content)
 var addFav=(data)=>{
     var temp=[...fav]
     temp.push(data)
     setFav(temp)
+}
+var addCart=(data)=>{
+    var temp=[...cart]
+    temp.push(data)
+    setCart(temp)
 }
     return (
         <>
@@ -43,7 +49,7 @@ var addFav=(data)=>{
                 </div>
                 <h5>{props.data.product_name}  
                 <ion-icon name="heart" onClick={()=>addFav(props.data)} ></ion-icon> 
-                 <ion-icon name="cart-outline" style={{"marginTop":"32px","color":"blue"}}></ion-icon>  </h5>
+                 <ion-icon name="cart-outline" style={{"marginTop":"32px","color":"blue"}} onClick={()=>addCart(props.data)}></ion-icon>  </h5>
                 <h5 style={{"fontWeight":"bold"}}>₹{props.data.price}</h5>
                 <p>{props.data.details}</p>
 

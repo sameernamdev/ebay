@@ -35,7 +35,7 @@ export default function Deals() {
                     </>)}
                     {console.log(deal.length)}
                     </div>{console.log(deal.length)}
-                    <button className={style.prev} onClick={(pos>1)?()=>setPos(pos-1):null} ><ion-icon name="chevron-back-circle-outline"></ion-icon></button>
+                    <button className={style.prev} onClick={(pos>=1)?()=>setPos(pos-1):null} ><ion-icon name="chevron-back-circle-outline"></ion-icon></button>
                     <button className={style.next}  onClick={(pos<12)?()=>setPos(pos+1):null}><ion-icon name="chevron-forward-circle-outline"></ion-icon></button>
 
             </div>

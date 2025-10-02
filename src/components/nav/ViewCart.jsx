@@ -1,6 +1,7 @@
 import { useContext, useState } from "react"
 import style from "./View.module.css"
 import { Content } from "../../App"
+import ViewCartpage from "../../pages/viewCartPage"
 export default function ViewCart(props) {
     var { cart, setCart,fav } = useContext(Content)
     var [change, setChange] = useState(0)
@@ -26,24 +27,27 @@ export default function ViewCart(props) {
                  }
                {(change==0)? 
                 cart.map((item, index) =>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-evenly", border: "1px solid black", marginBottom: "8px",boxShadow:"1px 1px 2px 0px" }}>
-                        <img src={Object.keys(item.product_images[0])} alt="" style={{ width: "60px" }} />
-                        <p>{item.product_name}</p>
-                        <p>₹ {item.price}</p>
-                        <br />
-                        <p>{item.qt}</p>
-                        {/* <p>{item.qt}</p> */}
-                    </div>
+
+                <ViewCartpage item={item}/>
+                    // <div style={{ display: "flex", alignItems: "center", justifyContent: "space-evenly", border: "1px solid black", marginBottom: "8px",boxShadow:"1px 1px 2px 0px" }}>
+                    //     <img src={Object.keys(item.product_images[0])} alt="" style={{ width: "60px" }} />
+                    //     <p>{item.product_name}</p>
+                    //     <p>₹ {item.price}</p>
+                        
+                    //     <p>{item.qt}</p>
+                    //     {/* <p>{item.qt}</p> */}
+                    // </div>
                 )
                 :
                 fav.map((item,index)=>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-evenly", border: "1px solid black", marginBottom: "5px",boxShadow:"1px 1px 2px 0px" }}>
-                        <img src={Object.keys(item.product_images[0])} alt="" style={{ width: "60px" }} />
-                        <p>{item.product_name}</p>
-                        <p>₹ {item.price}</p>
+                <ViewCartpage item={item}/>
+                // <div style={{ display: "flex", alignItems: "center", justifyContent: "space-evenly", border: "1px solid black", marginBottom: "5px",boxShadow:"1px 1px 2px 0px" }}>
+                //         <img src={Object.keys(item.product_images[0])} alt="" style={{ width: "60px" }} />
+                //         <p>{item.product_name}</p>
+                //         <p>₹ {item.price}</p>
                         
-                        {/* <p>{item.qt}</p> */}
-                </div>
+                //         {/* <p>{item.qt}</p> */}
+                // </div>
                 )
                 }
 

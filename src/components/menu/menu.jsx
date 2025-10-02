@@ -1,12 +1,22 @@
+import { Link } from "react-router-dom"
 import style from "./style.module.css"
-import { data } from "../data/data"
 export default function Menu()
 {
+    var menudata=[
+        {"title": "Parts & accesories"},
+        {"title": "Clothing"},
+        {"title": "Pre-loved luxury"},
+        { "title": "Sneaker"},
+        {"title": "Watches"},
+        {"title": "Jackets"},
+        {"title": "Perfumes"},
+    ]
     return(
         <>
         <div className={style.menu}>
         <ul>
-             {Object.keys(data).map((item,index)=><li key={index}>{item}</li>)}
+             {menudata.map((item,index)=><Link to="/shop" state={item.title} style={{textDecoration:"none",color:"black"}}><li key={index}>{Object.values(item)}</li></Link> )
+             }
          </ul>
 
         </div>

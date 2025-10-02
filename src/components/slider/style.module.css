@@ -26,7 +26,7 @@
 {
     position: absolute;
     left: 0px;
-    top: 180px;
+    top: 150px;
     background-color: transparent;
     color: white;
     border: none;
@@ -39,11 +39,18 @@
 {
     position: absolute;
     right: 0px;
-    top: 180px;
+    top: 150px;
     background-color: transparent;
     /* color: red; */
     /* border: 2px solid white; */
     border: none;
     color: white;
     filter:drop-shadow(0px 10px  5px black);
+}
+.Pause,.Play ion-icon{
+  position: absolute;
+  top: 20px;
+  right: 10px;
+  border: none;
+  background-color: transparent;
 }

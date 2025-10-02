@@ -4,7 +4,7 @@
 }
 
 .contain {
-    height: 85vh;
+    height: 100vh;
     background-image: linear-gradient(225deg, #00Bfff 50%, white 50% );
     position: relative;
     display: flex;
@@ -21,7 +21,7 @@
     position: absolute;
     top: 50px ;
     z-index: 9;
-    left: 680px;
+    left: 600px;
     opacity: 0.3;
     cursor: pointer;
 

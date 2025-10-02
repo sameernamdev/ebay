@@ -45,6 +45,7 @@
 .box ion-icon:hover{
     opacity: 1.0;
     font-size: 25px;
+    cursor: pointer;
 
 }
 

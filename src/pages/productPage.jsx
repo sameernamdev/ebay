@@ -39,6 +39,7 @@ export default function ProductPage(props) {
     return (
         
         <>
+           
             <NAV />
             <div className={style.contain}>
             {(box?null:<ion-icon name="expand-sharp"  onClick={()=>setBox(true)}></ion-icon>)}

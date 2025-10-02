@@ -3,15 +3,18 @@ import NAV from "../components/nav/nav";
 import style from "./CartPage.module.css"
 import { Content } from "../App";
 import Addtofav from "../components/Favproduct/addtofav";
+import Checkout from "./viewCartPage";
+import Register from "../components/Register/register";
 
 export default function Cart() {
+    console.log(subTotal)
     var { cart, setCart } = useContext(Content)
-  var [subTotal, setSubTotal] = useState(0)
-  console.log(subTotal)
+    var [subTotal, setSubTotal] = useState(0)
     useEffect(() => {
         var total = 0
         cart.forEach(item => {
-            total = total + parseInt(item.price) * parseInt(item.qty)
+            total = parseInt(total) + parseInt(item.price) * parseInt(item.qt)
+            console.log(total)
         });
         setSubTotal(total)
     }, [cart])
@@ -22,22 +25,25 @@ export default function Cart() {
     })
     var increment = ((index) => {
         var temp = [...cart]
-        temp[index].qty += 1
+        temp[index].qt += 1
         setCart(temp)
     })
     var decrement = ((index) => {
         var temp = [...cart]
-        temp[index].qty -= 1
-        if (temp[index].qty == 0) {
+        temp[index].qt -= 1
+        if (temp[index].qt == 0) {
             temp.splice(index, 1)
         }
         setCart(temp)
     })
     var [count, setcount] = useState(0)
+   
     return (
         <>
 
+        
             <NAV />
+
             {/* <h1 align="center">Cart {"Rs."+subTotal}</h1> */}
             <div className="container mt-5">
                 <div className="row">
@@ -64,13 +70,13 @@ export default function Cart() {
 
                                         <div className="btn-group">
                                             <button className="btn btn-primary" onClick={() => decrement(index)}>
-                                                {(item.qty == "1") ?
+                                                {(item.qt == "1") ?
                                                     <ion-icon name="trash" style={{ "fontSize": "16px" }}></ion-icon>
                                                     :
                                                     <ion-icon name="bag-remove" style={{ "fontSize": "16px" }}></ion-icon>
                                                 }
                                             </button>
-                                            <button className="btn">{item.qty}</button>
+                                            <button className="btn">{item.qt}</button>
                                             <button className="btn btn-primary" onClick={() => increment(index)}>
                                                 <ion-icon name="bag-add" style={{ "color": "white", "fontSize": "16px" }}></ion-icon>
                                             </button>
@@ -97,10 +103,12 @@ export default function Cart() {
                                     </tr>
                                 </tbody>
                             </table>
-                            <button className="btn btn-primary" style={{ "height": "50px", "width": "420px", "borderRadius": "30px", "fontSize": "20px" }}>Go to checkout</button>
+                            <button className="btn btn-primary" style={{ "height": "50px", "width": "420px", "borderRadius": "30px", "fontSize": "20px" }} >   <a href="/register" style={{color:"white",textDecoration:"none",fontSize:"20px"}}>Go to checkout</a></button>
                         </div>
+
                     </div>
                 </div>
+
                 <Addtofav />
             </div>
         </>
